@@ -1266,26 +1266,26 @@
             // 優先顯示整合的「聯絡與交流管道」欄位內容
             if (member.contactChannel) {
                 const isUrl = /^https?:\/\//i.test(member.contactChannel);
-                const escapedVal = member.contactChannel.replace(/'/g, "\\'").replace(/\n/g, ' ');
                 if (isUrl) {
                     contactsHtml += `
-                        <a href="${member.contactChannel}" target="_blank" class="col-span-full p-3 bg-indigo-50/70 hover:bg-indigo-100/80 border border-indigo-200 rounded-xl transition-all flex items-center space-x-3 group">
+                        <a href="${member.contactChannel}" target="_blank" rel="noopener noreferrer" class="col-span-full p-3 bg-indigo-50/70 hover:bg-indigo-100/80 border border-indigo-200 rounded-xl transition-all flex items-center space-x-3 group">
                             <i class="fa-solid fa-address-card text-indigo-600 text-lg flex-shrink-0"></i>
                             <div class="min-w-0 flex-1">
                                 <div class="text-[10px] font-bold text-indigo-500">聯絡與交流管道 (開啟連結)</div>
-                                <div class="text-xs font-medium text-slate-800 break-all group-hover:text-indigo-700">${member.contactChannel}</div>
+                                <div class="text-xs font-medium text-slate-800 break-all group-hover:text-indigo-700 underline">${member.contactChannel}</div>
                             </div>
                         </a>
                     `;
                 } else {
+                    // 非網址內容：取消一鍵複製，改為純文字顯示
                     contactsHtml += `
-                        <button onclick="copyToClipboard('${escapedVal}', '聯絡與交流方式已複製')" class="col-span-full p-3 bg-indigo-50/70 hover:bg-indigo-100/80 border border-indigo-200 rounded-xl transition-all flex items-center space-x-3 group text-left">
-                            <i class="fa-solid fa-address-card text-indigo-600 text-lg flex-shrink-0"></i>
+                        <div class="col-span-full p-3 bg-indigo-50/50 border border-indigo-100 rounded-xl flex items-center space-x-3 text-left">
+                            <i class="fa-solid fa-address-card text-indigo-500 text-lg flex-shrink-0"></i>
                             <div class="min-w-0 flex-1">
-                                <div class="text-[10px] font-bold text-indigo-500">聯絡與交流管道 (點擊複製)</div>
-                                <div class="text-xs font-medium text-slate-800 whitespace-pre-line break-words group-hover:text-indigo-700">${member.contactChannel}</div>
+                                <div class="text-[10px] font-bold text-indigo-500">聯絡與交流管道</div>
+                                <div class="text-xs font-medium text-slate-800 whitespace-pre-line break-words select-text">${member.contactChannel}</div>
                             </div>
-                        </button>
+                        </div>
                     `;
                 }
             }
