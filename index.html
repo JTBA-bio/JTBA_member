@@ -1373,7 +1373,12 @@
             card.classList.add('scale-95', 'opacity-0');
             setTimeout(() => {
                 modal.classList.add('hidden');
-                history.pushState("", document.title, window.location.pathname + window.location.search);
+                try {
+                    history.pushState("", document.title, window.location.pathname + window.location.search);
+                } catch (e) {
+                    // Fallback for sandboxed/blob URLs where pushState is restricted
+                    window.location.hash = '';
+                }
             }, 200);
         }
 
