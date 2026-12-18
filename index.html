@@ -365,7 +365,7 @@
 
             <div class="p-3 bg-amber-50 rounded-xl border border-amber-200/80 text-xs text-amber-800 space-y-1">
                 <p class="font-bold"><i class="fa-solid fa-lightbulb text-amber-600"></i> 表格欄位對應提示：</p>
-                <p>自動支援：<code>姓名</code>、<code>JTBA 社群中使用的暱稱</code>、<code>現狀/身份</code>、<code>現在的所在地區</code>、<code>興趣類型</code>、<code>興趣類型 詳細</code>、<code>專業/技能</code>、<code>公司與職稱</code>、<code>Email</code>、<code>LINE</code>等。</p>
+                <p>自動支援：<code>姓名</code>、<code>JTBA 社群中使用的暱稱</code>、<code>現狀/身份</code>、<code>現在的所在地區</code>、<code>興趣類型</code>、<code>興趣類型 詳細</code>、<code>專業/技能</code>、<code>公司與職稱</code>、<code>聯絡與交流管道</code>、<code>Email</code>、<code>LINE</code>等。</p>
             </div>
 
             <div class="flex items-center justify-between pt-2">
@@ -663,6 +663,7 @@
             const idxLine = findCol(['line', 'line id', '通訊']);
             const idxLinkedin = findCol(['linkedin', '領英']);
             const idxWebsite = findCol(['網站', '作品集', 'website', 'blog', '個人頁']);
+            const idxContact = findCol(['聯絡與交流管道', '聯絡方式', '交流管道', '聯絡管道', 'contact']);
 
             const members = [];
 
@@ -726,7 +727,8 @@
                     phone: (idxPhone !== -1 && r[idxPhone]) ? r[idxPhone] : '',
                     line: (idxLine !== -1 && r[idxLine]) ? r[idxLine] : '',
                     linkedin: (idxLinkedin !== -1 && r[idxLinkedin]) ? r[idxLinkedin] : '',
-                    website: (idxWebsite !== -1 && r[idxWebsite]) ? r[idxWebsite] : ''
+                    website: (idxWebsite !== -1 && r[idxWebsite]) ? r[idxWebsite] : '',
+                    contactChannel: (idxContact !== -1 && r[idxContact]) ? r[idxContact].trim() : ''
                 };
 
                 members.push(member);
@@ -1260,6 +1262,33 @@
             // Contacts Grid Buttons
             const contactsGrid = document.getElementById('modal-contacts-grid');
             let contactsHtml = '';
+
+            // 優先顯示整合的「聯絡與交流管道」欄位內容
+            if (member.contactChannel) {
+                const isUrl = /^https?:\/\//i.test(member.contactChannel);
+                const escapedVal = member.contactChannel.replace(/'/g, "\\'").replace(/\n/g, ' ');
+                if (isUrl) {
+                    contactsHtml += `
+                        <a href="${member.contactChannel}" target="_blank" class="col-span-full p-3 bg-indigo-50/70 hover:bg-indigo-100/80 border border-indigo-200 rounded-xl transition-all flex items-center space-x-3 group">
+                            <i class="fa-solid fa-address-card text-indigo-600 text-lg flex-shrink-0"></i>
+                            <div class="min-w-0 flex-1">
+                                <div class="text-[10px] font-bold text-indigo-500">聯絡與交流管道 (開啟連結)</div>
+                                <div class="text-xs font-medium text-slate-800 break-all group-hover:text-indigo-700">${member.contactChannel}</div>
+                            </div>
+                        </a>
+                    `;
+                } else {
+                    contactsHtml += `
+                        <button onclick="copyToClipboard('${escapedVal}', '聯絡與交流方式已複製')" class="col-span-full p-3 bg-indigo-50/70 hover:bg-indigo-100/80 border border-indigo-200 rounded-xl transition-all flex items-center space-x-3 group text-left">
+                            <i class="fa-solid fa-address-card text-indigo-600 text-lg flex-shrink-0"></i>
+                            <div class="min-w-0 flex-1">
+                                <div class="text-[10px] font-bold text-indigo-500">聯絡與交流管道 (點擊複製)</div>
+                                <div class="text-xs font-medium text-slate-800 whitespace-pre-line break-words group-hover:text-indigo-700">${member.contactChannel}</div>
+                            </div>
+                        </button>
+                    `;
+                }
+            }
 
             if (member.email) {
                 contactsHtml += `
